@@ -691,3 +691,11 @@ button:disabled { opacity: 0.45; cursor: default; transform: none; }
   40%, 80% { translate: 6px 0; }
 }
 .toast.error.show { animation: shake 320ms ease-in-out; }
+
+/* Tableta (700–1099 px): las dos columnas de arriba quedan de la misma altura.
+   El teclado numérico crece para llenar el hueco en lugar de dejarlo vacío. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .control-grid { align-items: stretch; }
+  .col-2 > .card:has(.numpad) { display: flex; flex-direction: column; flex: 1; }
+  .numpad { flex: 1; grid-auto-rows: 1fr; }
+}
