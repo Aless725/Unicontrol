@@ -24,3 +24,6 @@ pairing.json
 *.njsproj
 *.sln
 *.sw?
+
+# Salida del ejecutable de Windows
+release

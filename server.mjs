@@ -9,8 +9,11 @@ import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isSea } from 'node:sea'
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url))
+// Carpeta base: la del propio .exe (si está empaquetado) o la del proyecto.
+// dist/, config.json y pairing.json siempre se buscan junto al ejecutable.
+const ROOT = isSea() ? path.dirname(process.execPath) : path.dirname(fileURLToPath(import.meta.url))
 const DIST = path.join(ROOT, 'dist')
 const CONFIG_PATH = path.join(ROOT, 'config.json')
 

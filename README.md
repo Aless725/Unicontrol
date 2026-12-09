@@ -149,3 +149,16 @@ Ver [PENDIENTE.md](PENDIENTE.md): versión para Android (APK) con Tauri 2, para 
 
 - Componentes de Bencho UI en `src/bencho/`: MIT, ver [LICENSE-bencho.txt](src/bencho/LICENSE-bencho.txt).
 - Sonidos de `public/sounds/btn/`: de la librería button-sounds; revisa su licencia antes de redistribuir.
+
+## Ejecutable de Windows (sin instalar Node)
+
+Si no quieres usar la terminal, puedes generar un `unicontrol.exe`:
+
+```bash
+npm install
+npm run build:exe
+```
+
+Se crea la carpeta `release/Unicontrol/` con `unicontrol.exe`, `dist/` y `config.example.json`. Copia `config.example.json` como `config.json`, pon la IP de tu TV y abre `unicontrol.exe`. Esa ventana es el servidor: déjala abierta. Para que arranque solo con Windows, crea un acceso directo a `unicontrol.exe` en la carpeta *Inicio* (Win+R → `shell:startup`).
+
+El ejecutable no está firmado, así que Windows SmartScreen puede pedir confirmación la primera vez (*Más información → Ejecutar de todas formas*). La carpeta `release/` no se sube a git.
